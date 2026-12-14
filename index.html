@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Alu-csere fix áron | Somogyi Levente Dávid, Miskolc</title>
+<meta name="description" content="Alumínium vezetékek cseréje rézre fix áron. Előzetes ár percek alatt, a pontos, fix árajánlat a felmérés után, írásban.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#F3F6FA;--surf:#FFFFFF;--ink:#0B2545;--mute:#475A75;--line:#D3DCE8;--bord:#6C81A0;--cta:#FF8A1F;--acc:#A84D00;--on:#0B2545;--gold:#1C4F9C;--lnk:#1C4F9C;--err:#B3261E;--errb:#D93025;--dis:#E3E8F0;--disc:#6B7A90;--hd:#0B2545;--faq:#2E3F5A;--okc:#2E7D4F;--ph:#5F6E84;--cx:#A3B1C4;--pulse:rgba(255,138,31,.55);--pulse0:rgba(255,138,31,0);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2A1B13;--surf:#35241A;--ink:#F6ECE2;--mute:#CDB197;--line:#5A3A28;--bord:#9A7A60;--cta:#FF7A1A;--acc:#FF7A1A;--on:#2A1A10;--gold:#FF7A1A;--lnk:#6CB4FF;--err:#FF9B8F;--errb:#FF6B5B;--dis:#4A3426;--disc:#B89B82;--hd:#FFFFFF;--faq:#E6D6C6;--okc:#7FBF8A;--ph:#B89B82;--cx:#7A5E4A;--pulse:rgba(255,122,26,.6);--pulse0:rgba(255,122,26,0);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#2A1B13;--surf:#35241A;--ink:#F6ECE2;--mute:#CDB197;--line:#5A3A28;--bord:#9A7A60;--cta:#FF7A1A;--acc:#FF7A1A;--on:#2A1A10;--gold:#FF7A1A;--lnk:#6CB4FF;--err:#FF9B8F;--errb:#FF6B5B;--dis:#4A3426;--disc:#B89B82;--hd:#FFFFFF;--faq:#E6D6C6;--okc:#7FBF8A;--ph:#B89B82;--cx:#7A5E4A;--pulse:rgba(255,122,26,.6);--pulse0:rgba(255,122,26,0);color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'IBM Plex Sans',system-ui,sans-serif;-webkit-text-size-adjust:100%}
+.app{max-width:520px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right,0px)) 56px max(16px,env(safe-area-inset-left,0px))}
+[hidden]{display:none!important}
+.vbox{align-self:center;width:100%;border-radius:10px;overflow:hidden;background:#000;position:relative}
+.vbox button.pl2{position:absolute;inset:0;width:100%;height:100%;border:0;cursor:pointer;background:linear-gradient(135deg,#1a1a1a,#3a2a1e);color:#fff;font:600 18px 'IBM Plex Sans',sans-serif;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center}
+.vbox .tri{width:78px;height:78px;border-radius:50%;background:var(--cta);display:grid;place-items:center}
+.vbox .tri i{margin-left:6px;border-style:solid;border-width:15px 0 15px 26px;border-color:transparent transparent transparent var(--on)}
+.ov .md .body{font-size:15px;line-height:1.5}.ov .md .body h2{font:700 26px/1.1 'Barlow Condensed',sans-serif;margin:0 0 8px}.ov .md .body h3{font-size:16px;margin:14px 0 4px}.ov .md .body p,.ov .md .body ul{margin:0 0 8px}
+.ft{display:flex;gap:14px;flex-wrap:wrap}
+
+
+
+.app{padding:16px 16px 48px}
+h1,h2,h3,p{margin:0}
+.d{font-family:'Barlow Condensed','Arial Narrow',Arial,sans-serif;font-weight:700}
+.l{font:500 12px/1.4 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.scr{display:flex;flex-direction:column;gap:18px}
+.brand{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:18px}
+.brand .d{font-size:20px}
+.brand a{color:var(--mute);font-size:14px;text-decoration:none;min-height:44px;display:flex;align-items:center;padding:0 4px;cursor:pointer}
+.lk{background:none;border:0;padding:0;color:var(--lnk);text-decoration:underline;font:inherit;cursor:pointer;min-height:0}
+.wn{display:none;gap:8px;align-items:flex-start;font-size:14px;line-height:1.35;font-weight:600;color:var(--ink)}
+.wn.show{display:flex}
+.wn b{flex:none;width:18px;height:18px;border-radius:50%;background:var(--cta);color:var(--on);font-size:13px;line-height:18px;text-align:center}
+.ov{position:fixed;inset:0;background:rgba(20,10,5,.82);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.ov.show{display:flex}
+.ov .md{background:var(--surf);border:1.5px solid var(--bord);border-radius:12px;max-width:420px;width:100%;max-height:80vh;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:12px}
+.back{align-self:flex-start;background:none;border:0;color:var(--mute);font:500 15px 'IBM Plex Sans',sans-serif;min-height:44px;padding:0;cursor:pointer}
+.fx{text-transform:uppercase;font-size:1.14em;color:var(--acc);letter-spacing:.03em}
+/* forms */
+.f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.f>label,.lbl{font-weight:600;font-size:15px}
+.in{width:100%;min-height:48px;background:var(--surf);border:1.5px solid var(--bord);border-radius:8px;padding:10px 12px;color:var(--ink);font:16px 'IBM Plex Sans',sans-serif}
+.in::placeholder{color:var(--ph)}
+.in:focus-visible,button:focus-visible,summary:focus-visible,.cal button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.in.bad{border-color:var(--errb);border-width:2px}
+.in.ok{border-color:var(--okc)}
+.em{display:none;gap:8px;align-items:flex-start;color:var(--err);font-size:14px;line-height:1.35;font-weight:600}
+.em.show{display:flex}
+.em b{flex:none;width:18px;height:18px;border-radius:50%;background:var(--errb);color:var(--bg);font-size:13px;line-height:18px;text-align:center}
+.hint{font-size:13px;color:var(--mute);line-height:1.35}
+.row2 .f>label{white-space:nowrap}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+/* checkboxes */
+.ck{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.4;cursor:pointer;min-height:44px}
+.ck input{position:absolute;opacity:0;width:24px;height:24px;margin:0}
+.ck .bx{flex:none;width:24px;height:24px;border-radius:5px;border:1.5px solid var(--bord);background:var(--surf);display:grid;place-items:center;margin-top:1px}
+.ck .bx svg{width:16px;height:16px;display:none}
+.ck.bad .bx{border-color:var(--errb);border-width:2px}
+.ck input:checked+.bx{background:var(--cta);border-color:var(--cta)}
+.ck input:checked+.bx svg{display:block}
+.ck input:focus-visible+.bx{outline:3px solid var(--gold);outline-offset:2px}
+/* buttons */
+.cta{min-height:58px;border-radius:8px;border:2px solid var(--cta);background:var(--cta);color:var(--on);font:600 19px 'IBM Plex Sans',sans-serif;width:100%;cursor:pointer}
+.cta:disabled{background:var(--dis);border-color:var(--line);color:var(--disc);cursor:not-allowed}
+@keyframes pu{0%,100%{transform:scale(.97);box-shadow:0 0 0 0 var(--pulse)}50%{transform:scale(1.03);box-shadow:0 0 0 12px var(--pulse0)}}
+.pu:not(:disabled){animation:pu 1.6s ease-in-out infinite}
+.pu:not(:disabled):hover{animation:none;transform:scale(1.04);box-shadow:0 0 0 4px var(--gold)}
+@media (prefers-reduced-motion:reduce){.pu:not(:disabled){animation:none}}
+.sec{min-height:48px;border-radius:8px;border:1.5px solid var(--acc);background:var(--surf);color:var(--acc);font:600 16px 'IBM Plex Sans',sans-serif;cursor:pointer;padding:0 12px}
+.sec:hover{background:var(--cta);color:var(--on)}
+/* hero */
+.pill3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pl{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;background:var(--surf);border:1.5px solid var(--line);border-radius:10px;padding:12px 6px;min-width:0}
+.pl .d{font-size:28px;line-height:1;color:var(--acc);white-space:nowrap}
+.pl span{font-size:13px;line-height:1.2}
+details.ex{border:1.5px solid var(--line);border-radius:8px;background:var(--surf)}
+details.ex summary{min-height:48px;padding:0 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:600;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;color:var(--acc);font:500 22px 'IBM Plex Mono',monospace}
+details[open]>summary::after{content:"–"}
+.exl{display:flex;flex-direction:column;gap:12px;padding:4px 12px 14px}
+.exg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+/* price */
+.pk{display:flex;flex-direction:column;gap:10px}
+.pc{display:flex;gap:12px;align-items:center;background:var(--surf);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;width:100%;text-align:left;color:var(--ink);font:inherit;cursor:pointer;transition:transform .15s,border-color .15s}
+.pc:hover{transform:translateY(-2px);border-color:var(--gold)}
+.pc.sel{border:3px solid var(--gold);padding:10.5px 12.5px}
+.rd{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--bord)}
+.pc.sel .rd{border-color:var(--gold);background:radial-gradient(circle,var(--gold) 0 42%,transparent 46%)}
+.pc .t{flex:1;min-width:0}
+.pc .n{display:block;font-size:24px;line-height:1.1}
+.pc.sel .n{color:var(--gold)}
+.pc .s{display:block;font-size:14px;line-height:1.35}
+.pc .p{flex:none;font-size:22px;line-height:1.1;white-space:nowrap}
+table.tb{width:100%;border-collapse:separate;border-spacing:0;border:1.5px solid var(--line);border-radius:10px;overflow:clip;font-size:13px;line-height:1.3;table-layout:fixed}
+.tb th,.tb td{padding:9px 5px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle;background:var(--surf);overflow-wrap:break-word;hyphens:manual}
+.tb th[scope=row]{text-align:left;color:var(--mute);font-weight:500;padding-left:8px}
+.tb tbody tr:last-child th,.tb tbody tr:last-child td{border-bottom:0}
+.tb .y{border-left:3px solid var(--gold);border-right:3px solid var(--gold)}
+.tb thead .y{border-top:3px solid var(--gold);border-radius:10px 10px 0 0;color:var(--gold)}
+.tb tbody tr:last-child .y{border-bottom:3px solid var(--gold);border-radius:0 0 10px 10px}
+.box{background:var(--surf);border:1.5px solid var(--line);border-radius:10px;padding:14px;font-size:14px;line-height:1.45}
+.b3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.b3 button{min-height:88px;border-radius:10px;border:1.5px solid var(--acc);background:var(--surf);color:var(--acc);font:600 14px/1.2 'IBM Plex Sans',sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px 4px;cursor:pointer;transition:background .15s,color .15s,transform .15s}
+.b3 button:hover,.b3 button[aria-expanded=true]{background:var(--cta);color:var(--on)}
+.b3 button:hover{transform:translateY(-2px)}
+.b3 svg{width:28px;height:28px}
+.pnl{display:none;flex-direction:column;gap:10px}
+.pnl.show{display:flex}
+.big{font-size:36px;line-height:1;white-space:nowrap}
+/* faq */
+.faq{display:flex;flex-direction:column;gap:8px}
+.faq details{background:var(--surf);border:1.5px solid var(--line);border-radius:10px}
+.faq summary{min-height:52px;padding:12px 14px;font-weight:600;line-height:1.3;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;list-style:none}
+.faq p{padding:0 14px 14px;font-size:15px;line-height:1.5;color:var(--faq)}
+/* steps */
+.st{display:flex;gap:12px;align-items:flex-start}
+.st i{flex:none;width:32px;height:32px;border-radius:50%;background:var(--cta);color:var(--on);font:700 16px/1 'IBM Plex Mono',monospace;display:grid;place-items:center;font-style:normal}
+.st div{font-size:15px;line-height:1.4;padding-top:5px}
+/* calendar */
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal .h{min-height:24px;display:grid;place-items:center;font:500 12px 'IBM Plex Mono',monospace;color:var(--mute)}
+.cal button,.cal .x{min-height:44px;border-radius:8px;font:600 15px 'IBM Plex Sans',sans-serif;display:grid;place-items:center;padding:0}
+.cal button{background:var(--surf);border:1.5px solid var(--bord);color:var(--ink);cursor:pointer}
+.cal button:hover{border-color:var(--gold)}
+.cal button[aria-pressed=true]{background:var(--cta);border-color:var(--cta);color:var(--on)}
+.cal .x{color:var(--cx);font-weight:400}
+.cm{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.cm button{min-height:44px;min-width:44px;border-radius:8px;border:1.5px solid var(--bord);background:var(--surf);color:var(--ink);font:600 18px 'IBM Plex Sans',sans-serif;cursor:pointer}
+.cm button:disabled{opacity:.35;cursor:not-allowed}
+.tm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tm button{min-height:48px;border-radius:8px;border:1.5px solid var(--bord);background:var(--surf);color:var(--ink);font:600 15px 'IBM Plex Sans',sans-serif;cursor:pointer}
+.tm button[aria-pressed=true]{background:var(--cta);border-color:var(--cta);color:var(--on)}
+.tm button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.rev{border:1.5px dashed var(--bord);border-radius:10px;padding:16px;text-align:center;font-size:14px;color:var(--mute)}
+.foot{border-top:1px solid var(--line);padding-top:12px;font-size:12px;line-height:1.5;color:var(--mute)}
+@media (max-width:360px){.pl .d{font-size:24px}.pc .p{font-size:19px}.big{font-size:30px}}
+
+
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="brand"><div class="d">Somogyi Levente Dávid <span style="color:var(--acc)">·</span> Miskolc</div></div>
+
+  <!-- 1 -->
+  <section class="scr" id="s1">
+    <h1 class="d" style="font-size:42px;line-height:1.02;color:var(--hd);text-align:center">Alu-csere fix áron</h1>
+    <div class="d" style="background:var(--cta);color:var(--on);border-radius:8px;padding:4px 12px 6px;font-size:28px;line-height:1.1;text-align:center">Az árat 90 napra rögzítheted</div>
+    <p style="color:var(--mute);text-align:center">Alumínium vezetékek cseréje rézre, nem csak Miskolcon és környékén!</p>
+    <div id="vslWrap" hidden><div class="vbox" id="vbox"></div></div>
+    <div class="pill3">
+      <div class="pl"><div class="d">2 év</div><span>garancia</span></div>
+      <div class="pl"><div class="d">20 M Ft</div><span>felelősség&shy;biztosítás</span></div>
+      <div class="pl"><div class="d">Fix ár</div><span>a felmérés után, írásban</span></div>
+    </div>
+    <div style="border-top:2px solid var(--ink);padding-top:18px;display:flex;flex-direction:column;gap:14px">
+      <div class="l">Kalkulátor</div>
+      <h2 class="d" style="font-size:32px;line-height:1.05">Becsüld meg az árat</h2>
+      <div class="row2" style="align-items:start">
+        <div class="f"><div class="em" id="e-m2"><b>!</b><span>Valós adatot adj meg: egy garzonlakás is általában legalább 25 m².</span></div><label for="m2">Alapterület (m²)</label><input class="in" id="m2" inputmode="decimal" value="50" autocomplete="off"><span class="hint">a lakás hasznos területe</span></div>
+        <div class="f"><div class="em" id="e-sz"><b>!</b><span>Írj be egy számot 1 és 300 között.</span></div><label for="sz">Szerelvény (db)</label><input class="in" id="sz" inputmode="numeric" value="30" autocomplete="off"><span class="hint">konnektor és kapcsoló</span></div>
+      </div>
+      <details class="ex" id="ex">
+        <summary>Berendezések: sütő, főzőlap, bojler, klíma</summary>
+        <div class="exl">
+          <label class="ck"><input type="checkbox" id="x-su"><span class="bx"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Elektromos sütő bekötése</span></label>
+          <label class="ck"><input type="checkbox" id="x-fo"><span class="bx"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Elektromos főzőlap bekötése</span></label>
+          <label class="ck"><input type="checkbox" id="x-bo"><span class="bx"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Elektromos bojler bekötése</span></label>
+          <div class="exg">
+            <div class="f"><label for="x-kl">Klíma (db)</label><input class="in" id="x-kl" inputmode="numeric" placeholder="0"></div>
+            <div class="f"><label for="x-la">Lámpatest (db)</label><input class="in" id="x-la" inputmode="numeric" placeholder="0"></div>
+            <div class="f"><label for="x-el">Elszívó (db)</label><input class="in" id="x-el" inputmode="numeric" placeholder="0"></div>
+          </div>
+        </div>
+      </details>
+      <button class="cta pu" id="go1" type="button">Megnézem az előzetes árat</button>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="scr" id="s2" hidden>
+    <button class="back" type="button" data-back="s1">‹ Vissza</button>
+    <div class="l">2 / 3 · Már majdnem kész</div>
+    <h1 class="d" style="font-size:40px;line-height:1.02;color:var(--hd)">Hova küldjük az árat?</h1>
+    <p style="color:var(--mute)">Az előzetes árakat rögtön látod, és ha szeretnéd, e-mailben is elküldöm. A pontos, fix árat a felmérés után kapod meg. Most csak ennyit kérdezünk, a többit a foglaláskor.</p>
+    <div style="border:1.5px dashed var(--acc);border-radius:10px;padding:14px;display:flex;gap:12px;align-items:center">
+      <div class="d" style="flex:none;width:44px;height:44px;border-radius:50%;background:var(--cta);color:var(--on);display:grid;place-items:center;font-size:20px">90</div>
+      <div style="font-size:14px;line-height:1.35"><b>Az ár nálad marad.</b> A felmérés után kapott fix árajánlatot 90 napra rögzítheted.</div>
+    </div>
+    <div class="f"><div class="em" id="e-n"><b>!</b><span>Add meg a vezeték- és a keresztneved is.</span></div><label for="n">Teljes neved (vezeték- és keresztnév)</label><input class="in" id="n" autocomplete="name" placeholder="Vezetéknév Keresztnév"></div>
+    <div class="f"><div class="wn" id="w-e"><b>!</b><span id="w-et"></span></div><div class="em" id="e-e"><b>!</b><span>Ez nem tűnik e-mail címnek. Ellenőrizd a @ jelet és a végződést.</span></div><label for="e">E-mail-címed</label><input class="in" id="e" type="email" autocomplete="email" placeholder="nev@példa.hu"></div>
+    <div class="f"><div class="em" id="e-t"><b>!</b><span>Ilyen magyarországi települést nem találok. Kezdd el gépelni, és válassz a listából. <button type="button" class="lk" id="town-manual">A településem nincs a listában</button></span></div><label for="t">Település</label><input class="in" id="t" list="tl" autocomplete="off" placeholder="pl. Miskolc"><datalist id="tl"></datalist></div>
+    <div class="em" id="e-c1"><b>!</b><span>Az ár megtekintéséhez fogadd el az ÁSZF-et és az adatkezelési tájékoztatót.</span></div>
+    <label class="ck" id="l-c1"><input type="checkbox" id="c1"><span class="bx"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Elfogadom az <button type="button" class="lk" data-doc="aszf">ÁSZF</button>-et és az <button type="button" class="lk" data-doc="adat">adatkezelési tájékoztatót</button>. <span style="color:var(--mute)">(kötelező)</span></span></label>
+    <label class="ck"><input type="checkbox" id="c2"><span class="bx"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Pipáld be, ha szeretnéd az előzetes árakat e-mailben is megkapni, és hozzájárulsz, hogy alkalmanként <button type="button" class="lk" data-doc="mkt">tájékoztatót és ajánlatokat</button> küldjek. <span style="color:var(--mute)">(nem kötelező)</span></span></label>
+    <button class="cta pu" id="go2" type="button" disabled>Megnézem az előzetes árat</button>
+    <p style="font-weight:600;text-align:center">Telefonon nem keresünk, csak ha te kéred!</p>
+  </section>
+
+  <!-- 3 -->
+  <section class="scr" id="s3" hidden>
+    <button class="back" type="button" data-back="s2">‹ Vissza</button>
+    <div class="l" id="p-eyebrow"></div>
+    <div><div class="d" id="p-range" style="font-size:clamp(28px,8.4vw,40px);line-height:1.05;color:var(--hd)"></div><p style="color:var(--ink);font-weight:600;font-size:15px;margin-top:6px">Az anyagköltséget és a munkadíjat is tartalmazza, minden csomagnál. Ezek előzetes árak, a pontos, fix árat a felmérés után kapod.</p></div>
+    <div class="pk" role="radiogroup" aria-label="Csomag">
+      <div class="l">Válassz csomagot, a táblázat követi</div>
+      <div id="pkgs" style="display:flex;flex-direction:column;gap:10px"></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <h2 class="d" style="font-size:28px;line-height:1.05">Mit tartalmaz az ár?</h2>
+      <table class="tb" id="tb"></table>
+      <p class="hint">Nem tartalmazza: a lámpatesteket, a berendezéseket (főzőlap, sütő, klíma), kőműves szintű faljavítás és simítás, festés (igény esetén ez megoldható). Az árak bruttó árak: alanyi adómentes vagyok, ezért ÁFA nincs.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <button class="cta pu" id="go3" type="button" style="min-height:64px;font-size:20px">Időpontot foglalok</button>
+      <p style="font-size:14px;line-height:1.45;color:var(--ink);font-weight:600"><b>A felmérés díja 1 000 Ft,</b> utána fix árajánlatot kapsz írásban, kötelezettségmentesen.</p>
+    </div>
+    <div class="box"><b>Fix ár, 90 napig.</b> A felmérés után írásos ajánlatot kapsz, ez 30 napig érvényes. 10% előleggel 90 napra rögzítheted az árat.</div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div class="l">Nem most foglalnál?</div>
+      <div class="b3">
+        <button type="button" id="b-cb" aria-expanded="false" aria-controls="p-cb"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 9.5a13 13 0 006 6l1.8-1.8a1 1 0 011-.25 9 9 0 002.8.45 1 1 0 011 1V18a1 1 0 01-1 1A14 14 0 013 5a1 1 0 011-1h2.7a1 1 0 011 1c0 1 .15 1.9.45 2.8a1 1 0 01-.25 1z" transform="translate(0 1.5) scale(.9)"/><path d="M14 4h6v6M20 4l-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Visszahívást kérek</button>
+        <button type="button" id="b-ca" aria-expanded="false" aria-controls="p-ca"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.6 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.6 3.6a1 1 0 01-.25 1z"/></svg>Felhívlak</button>
+        <button type="button" id="b-em" aria-expanded="false" aria-controls="p-em"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>E-mailt kérek</button>
+      </div>
+      <div class="pnl box" id="p-cb">
+        <h3 class="d" style="font-size:28px;line-height:1.05">Hívlak, amint tudlak</h3>
+        <div class="f"><div class="em" id="e-cp"><b>!</b><span>A számot +36 vagy 06 kezdéssel add meg, például +36 20 123 4567.</span></div><label for="cp">Telefonszámod</label><input class="in" id="cp" inputmode="tel" placeholder="+36 20 123 4567"></div>
+        <div class="f"><label for="ct">Mikor jó? (nem kötelező)</label><input class="in" id="ct" placeholder="pl. hétköznap vagy hétvége, délelőtt vagy délután"></div>
+        <button class="cta" id="go-cb" type="button" style="min-height:52px;font-size:17px">Kérem a visszahívást</button>
+      </div>
+      <div class="pnl box" id="p-ca">
+        <div class="l">Telefon</div>
+        <div class="d big" style="color:var(--hd)">+36 20 432 3386</div>
+        <a class="cta" href="tel:+36204323386" style="min-height:52px;font-size:17px;display:grid;place-items:center;text-decoration:none">Hívás indítása</a>
+        <p style="font-size:14px;line-height:1.4;color:var(--mute)">Munka közben nem mindig tudom felvenni a telefont. Kérlek, hagyj üzenetet, vagy kattints a Visszahívást kérek gombra.</p>
+        <button class="sec" type="button" id="ca-cb">Visszahívást kérek</button>
+      </div>
+      <div class="pnl box" id="p-em">
+        <h3 class="d" style="font-size:28px;line-height:1.05">Elküldtem a levelet</h3>
+        <p style="font-size:15px">A(z) <b id="em-to"></b> címre elküldtem az előzetes árakat és a következő lépéseket. Hamarosan írok.</p>
+        <p style="font-size:14px;color:var(--mute)">Ha pár percen belül nem látod, nézd meg a levélszemét mappát is.</p>
+      </div>
+      <div class="pnl box" id="p-done">
+        <h3 class="d" style="font-size:28px;line-height:1.05">Köszönöm, hívlak!</h3>
+        <p style="font-size:15px">A visszahívási kérésed megvan. Amint tudok, hívlak.</p>
+      </div>
+    </div>
+
+    <h2 class="d" style="font-size:30px;line-height:1.05;margin-top:4px">Gyakori kérdések</h2>
+    <div class="faq">
+      <details open><summary>Mit tartalmaz az ár?</summary><p>Az anyagköltséget és a munkadíjat is! Az árak bruttó árak: alanyi adómentes vagyok, ezért az ár nem tartalmaz utólag hozzáadott ÁFA-t, és nincsenek rejtett költségek. Nem tartalmazza a lámpatesteket és a berendezéseket (főzőlap, sütő, klíma).</p></details>
+      <details><summary>Mikor és mennyit fizetek?</summary><p>1 000 Ft a felmérés előtt. 10% előleg a megrendeléskor (ez rögzíti az árat). 40% az indulás időpontjának kitűzésekor, a kezdés előtt. A maradék 50% átadáskor. (Ez kábelcsatornás rendszernél így van. Falba vésett rendszernél vagy új építésnél az 50% két részre oszlik: 25% + 25%.)</p></details>
+      <details><summary>Mi lesz a falakkal vésés után?</summary><p>A hornyokat rögzítem. A kőműves szintű faljavítás, simítás és a festés nem része az árnak. Ezt a felmérésen megbeszéljük, és a fix árajánlatban pontosan leírom, mi tartozik bele.</p></details>
+      <details><summary>Mi az 1 000 Ft?</summary><p>Jelképes összeg. Nincs kötelezettség, nincs nyomás, és semmi nem derül ki utólag. Azért kérem, hogy minél több időt tudjak azokra szánni, akik tényleg velem végeztetnék el a munkát. A felmérés díját a végösszegből nem vonom le.</p></details>
+      <details><summary>Mit jelent a 30 és a 90 nap?</summary><p>A fix árajánlatom 30 napig érvényes. Ezen belül 10% előleggel további 90 napra rögzítheted az árat, és a munka ezen az áron indul. Ha az igényeid közben nem változnak, ezen az áron is fejezem be a projektet.</p></details>
+      <details><summary>Mi van, ha mégsem rendelem meg?</summary><p>Semmi gond. Éppen ezért jelképes az 1 000 Ft-os felmérési díj: nem jár kötelezettséggel, nem kell megrendelned vagy kifizetned semmit, és nem szeretnék benned bűntudatot kelteni, ha nem tőlem rendeled a munkát.</p></details>
+      <details><summary>Mennyi ideig tart a munka?</summary><p>Egy 50 m²-es, kétszobás lakásban kábelcsatornás kivitelezésnél kb. 6 munkanap, nem kábelcsatornás (falba vésett) kivitelezésnél kb. 12 munkanap.</p></details>
+      <details><summary>Változhat az ár a 90 nap alatt?</summary><p>Nem. Ha befizeted az előleget, az ár a 90 napra rögzített.</p></details>
+    </div>
+    <div class="foot"><div class="ft"><button type="button" class="lk" data-doc="aszf">ÁSZF</button><button type="button" class="lk" data-doc="adat">Adatkezelési tájékoztató</button></div><div style="margin-top:8px">Somogyi Levente Dávid E.V. · 3529 Miskolc, Középszer utca 16. · Adószám: 90496066-1-25 · Nyilv.szám: 59699389</div></div>
+  </section>
+
+  <!-- 4 -->
+  <section class="scr" id="s4" hidden>
+    <button class="back" type="button" data-back="s3">‹ Vissza</button>
+    <div class="l">Utolsó lépés</div>
+    <h1 class="d" style="font-size:38px;line-height:1.02;color:var(--hd)">Időpontot foglalok</h1>
+    <h2 class="d" style="font-size:28px;line-height:1.05">Négy lépés, <span class="fx">fix ár</span>!</h2>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="st"><i>1</i><div><b>Felmérés, 1 000 Ft.</b> Kimegyek, felmérem a lakást, <b>meghallgatom az igényeidet</b>, és ezek alapján találjuk meg a legjobb műszaki megoldást!</div></div>
+      <div class="st"><i>2</i><div><b>Fix árajánlat</b> írásban, ami 30 napig érvényes.</div></div>
+      <div class="st"><i>3</i><div><b>10% előleg.</b> 90 napra rögzítheted az árat egy 10%-os előleggel.</div></div>
+      <div class="st"><i>4</i><div><b>A munka 90 napon belül indul.</b> A munka kezdetének időpontja 90 napon belül kitűzésre kerül.</div></div>
+    </div>
+    <div class="box"><div class="l" style="margin-bottom:2px">Már megvan tőled</div><span id="recap"></span></div>
+    <div class="f"><div class="em" id="e-ph"><b>!</b><span>A számot +36 vagy 06 kezdéssel add meg, például +36 20 123 4567.</span></div><label for="ph">Telefonszám</label><input class="in" id="ph" inputmode="tel" autocomplete="tel" placeholder="+36 20 123 4567"><span class="hint" id="h-ph">Formátum: +36 vagy 06, utána 8–9 számjegy.</span></div>
+    <div class="f"><div class="em" id="e-ad"><b>!</b><span>Add meg a teljes címet: irányítószám, utca, házszám.</span></div><label for="ad">Teljes cím, ahol a felmérés lesz</label><input class="in" id="ad" autocomplete="street-address" placeholder="Irányítószám, utca, házszám, emelet, ajtó"></div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div class="lbl">Válassz napot</div>
+      <div class="cm"><button type="button" id="mp" aria-label="Előző hónap">‹</button><span class="d" id="mt" style="font-size:24px"></span><button type="button" id="mn" aria-label="Következő hónap">›</button></div>
+      <div class="cal" id="cal"></div>
+      <div class="lbl" style="margin-top:6px">Válassz időpontot <span id="dl" style="color:var(--mute);font-weight:400"></span></div>
+      <div class="tm" id="tm"></div>
+    </div>
+    <div class="hint" id="sl-msg" role="status"></div>
+    <div class="em" id="bk-err" role="alert"><b>!</b><span id="bk-errt"></span></div>
+    <button class="cta pu" id="go4" type="button" disabled style="min-height:60px">Foglalás és fizetés (1 000 Ft)</button>
+    <div class="box" style="display:flex;flex-direction:column;gap:6px"><b>Mi ez az 1 000 Ft?</b><span>A felmérés díja. Kimegyek, felmérem a lakást, részletesen és figyelmesen meghallgatom a valós igényeidet, és ehhez kiválasztjuk a legmegfelelőbb műszaki megoldást, az árat és a költségeket is figyelembe véve!</span></div>
+  </section>
+
+  <!-- 5 -->
+  <section class="scr" id="s5" hidden>
+    <div class="l">Kész</div>
+    <h1 class="d" style="font-size:40px;line-height:1.02;color:var(--hd)" id="th-h"></h1>
+    <p style="color:var(--mute)">A foglalásod megvan. A visszaigazolást e-mailben küldöm.</p>
+    <div class="box" style="display:flex;flex-direction:column;gap:4px"><div class="l">Időpont</div><b id="th-when" style="font-size:18px"></b><span id="th-where"></span><div class="l" style="margin-top:8px">Utoljára megnézett csomag</div><span id="th-pkg"></span></div>
+    <div class="box" style="display:flex;flex-direction:column;gap:6px"><b>Mi történik ezután?</b><span>Most: visszaigazoló e-mail. 24 órával előtte és 2 órával előtte: emlékeztető. A felmérés után: az írásos, fix árajánlat 30 napig érvényes.</span></div>
+    
+  </section>
+
+  <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="mt2"><div class="md"><h3 class="d" id="mt2" style="font-size:26px;line-height:1.1"></h3><div class="body" id="mb2"></div><button class="cta" id="mc" type="button" style="min-height:52px;font-size:17px">Bezárom</button></div></div>
+</div>
+<script src="telepulesek.js"></script>
+<script>
+(function(){
+/* ===== BEÁLLÍTÁSOK: ezeket szerkeszd, ha változik valami ===== */
+var CONFIG={
+  phone:"+36 20 432 3386", tel:"+36204323386",
+  trackApi:"https://script.google.com/macros/s/AKfycbz6ngiSOIYVJWkIx_g_2KTm4TzlRihLDy1ZxStB9A_opwuQpKO0QRmBs56KSNeSz9JnOA/exec",   /* régi script: események és foglalási lead */
+  bookingApi:"https://script.google.com/macros/s/AKfycbwJdoUNmHozi7zxDwdi6vZS4rf9gCKErVCHXDHe3qoLO8gRN_Kif6Xk3UEVc2aoBf0aNQ/exec", /* régi script: szabad időpontok, foglalás */
+  v2Api:"",                      /* ÚJ script webalkalmazás-címe (kapu-lead, gombok, e-mailek, VSL-link). Üresen a régi működés marad. */
+  paymentUrl:"https://buy.stripe.com/fZu3cv5Nz9PQ2Zk9a57AI00",
+  bookingUrl:"https://calendar.app.google/MPQrRQxW66rwsKjy8",   /* tartalék: Google Naptár időpontfoglaló */
+  vslUrl:""                      /* ide jöhet a YouTube-link; a v2 script "Oldal" lapjáról is felülírható */
+};
+/* ============================================================== */
+var $=function(i){return document.getElementById(i)};
+var QS=new URLSearchParams(location.search),SID=Math.random().toString(36).slice(2,10),TRK={};
+function srcName(){var s=(QS.get("s")||QS.get("utm_source")||"").toLowerCase().replace(/[^a-z0-9_\-]/g,"").slice(0,30);if(s)return s;
+  var r="";try{r=new URL(document.referrer).hostname.toLowerCase()}catch(e){}
+  if(/tiktok/.test(r))return"tiktok";if(/instagram/.test(r))return"instagram";if(/facebook|fb\.com|messenger/.test(r))return"facebook";if(/youtube|youtu\.be/.test(r))return"youtube";if(/google/.test(r))return"google";
+  return r?"egyéb: "+r.slice(0,25):"közvetlen"}
+var SRC=srcName(),CAMP=(QS.get("c")||QS.get("utm_campaign")||"").replace(/[^\w\-]/g,"").slice(0,40);
+function post(url,obj){if(!url)return;try{fetch(url,{method:"POST",mode:"no-cors",keepalive:true,body:JSON.stringify(obj)})}catch(e){}}
+function track(ev,detail,once){if(once){if(TRK[ev])return;TRK[ev]=1}post(CONFIG.trackApi,{t:"event",sid:SID,ev:ev,src:SRC,camp:CAMP,detail:String(detail||"").slice(0,80),website:""})}
+function v2(o){o.sid=SID;o.src=SRC;o.camp=CAMP;o.page=location.href;o.website="";post(CONFIG.v2Api,o)}
+track("page_view","",true);
+document.addEventListener("click",function(ev){var a=ev.target&&ev.target.closest?ev.target.closest("a,button"):null;if(a&&a.href&&/^(tel|mailto):|wa\.me/.test(a.href))track("contact_click",a.href.split(":")[0].slice(0,10))},true);
+window.addEventListener("scroll",function(){var h=document.documentElement,p=(window.scrollY+window.innerHeight)/h.scrollHeight;if(p>.5)track("scroll_50","",true);if(p>.9)track("scroll_90","",true)},{passive:true});
+
+/* ---- települések ---- */
+function norm(s){return s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim()}
+var TN={},manualTown="";
+function addTowns(a){(a||[]).forEach(function(t){if(t)TN[norm(String(t))]=String(t).trim()})}
+function fillDL(){var dl=$("tl");dl.innerHTML="";Object.keys(TN).sort().forEach(function(k){var o=document.createElement("option");o.value=TN[k];dl.appendChild(o)})}
+addTowns(window.TELEPULESEK);fillDL();
+
+var S={pkg:0,date:null,pick:null,q:null,map:{},days:[]};
+function ft(v){return String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g," ")+" Ft"}
+function show(id){["s1","s2","s3","s4","s5"].forEach(function(s){$(s).hidden=(s!==id)});window.scrollTo(0,0)}
+document.querySelectorAll("[data-back]").forEach(function(b){b.addEventListener("click",function(){show(b.getAttribute("data-back"))})});
+
+/* ---- ellenőrzők ---- */
+var V={
+ n:function(v){var p=v.trim().split(/\s+/).filter(function(x){return x.replace(/[^A-Za-zÀ-ž]/g,"").length>=2});return p.length>=2},
+ e:function(v){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())},
+ t:function(v){return !!TN[norm(v)]||(manualTown&&norm(v)===manualTown)},
+ ph:function(v){return /^(\+36|06)\d{8,9}$/.test(v.replace(/[\s\-\/]/g,""))},
+ ad:function(v){return /\d{4}/.test(v)&&v.trim().length>=10&&/\d+/.test(v.replace(/\d{4}/,""))},
+ m2:function(v){var x=parseFloat(String(v).replace(",","."));return isFinite(x)&&x>=15&&x<=500},
+ sz:function(v){return /^\d{1,3}$/.test(v.trim())&&+v>=1&&+v<=300}
+};
+var touched={};
+function check(id,errId,fn,force){var i=$(id),ok=fn(i.value);var sh=(force||touched[id])&&!ok&&(i.value.length>0||force);$(errId).classList.toggle("show",!!sh);i.classList.toggle("bad",!!sh);i.classList.toggle("ok",ok&&i.value.length>0);return ok}
+function bind(id,errId,fn,after){var i=$(id);i.addEventListener("input",function(){touched[id]=true;check(id,errId,fn);after&&after()});i.addEventListener("blur",function(){touched[id]=true;check(id,errId,fn,i.value.length>0);after&&after()})}
+
+/* ---- 1. kalkulátor ---- */
+bind("m2","e-m2",V.m2);bind("sz","e-sz",V.sz);
+$("go1").addEventListener("click",function(){
+  if(!V.m2($("m2").value)){touched.m2=true;check("m2","e-m2",V.m2,true);$("m2").focus();track("unlock_click","hiba:m2");return}
+  if($("sz").value.trim()!==""&&!V.sz($("sz").value)){touched.sz=true;check("sz","e-sz",V.sz,true);$("sz").focus();return}
+  track("unlock_click","ar:"+$("m2").value);show("s2")
+});
+
+/* ---- 2. kapu ---- */
+function gateOk(){return V.n($("n").value)&&V.e($("e").value)&&V.t($("t").value)&&$("c1").checked}
+var c1t=false;function c1e(){var bad=!$("c1").checked&&c1t;$("e-c1").classList.toggle("show",bad);$("l-c1").classList.toggle("bad",bad)}
+function gateUpd(){$("go2").disabled=!gateOk();if(!c1t&&($("n").value||$("e").value||$("t").value))c1t=true;c1e()}
+function lev(a,b){var m=[],i,j;for(i=0;i<=a.length;i++)m[i]=[i];for(j=0;j<=b.length;j++)m[0][j]=j;for(i=1;i<=a.length;i++)for(j=1;j<=b.length;j++)m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return m[a.length][b.length]}
+var DOM=["gmail.com","freemail.hu","citromail.hu","outlook.com","outlook.hu","hotmail.com","yahoo.com","icloud.com","t-online.hu","vipmail.hu","indamail.hu"];
+function sugg(v){var m=v.trim().toLowerCase().match(/^[^\s@]+@([^\s@]+)$/);if(!m)return"";var d=m[1];if(DOM.indexOf(d)>=0)return"";
+  if(/^gm[a-z]*\./.test(d)||/^g[a-z]{2,5}\.(com|hu|con|cm)$/.test(d)){if(lev(d,"gmail.com")<=3&&d.indexOf("gmx")!==0)return"gmail.com"}
+  for(var i=0;i<DOM.length;i++){var k=lev(d,DOM[i]);if(k>0&&k<=(DOM[i].length>=9?2:1))return DOM[i]}return""}
+var sg="",lastK="";
+function warnMail(){var v=$("e").value;sg=V.e(v)?sugg(v):"";var w=$("w-e");w.classList.toggle("show",!!sg);
+  if(sg){var u=v.trim().split("@")[0];var key=u+"@"+sg;if(key===lastK)return;lastK=key;
+    $("w-et").innerHTML="Ez elírásnak tűnik. Ellenőrizd, mielőtt továbblépsz. <button type=\"button\" class=\"lk\" id=\"fixm\">Javítom: "+u.replace(/[<>&"]/g,"")+"@"+sg+"</button>";
+    $("fixm").addEventListener("click",function(){$("e").value=u+"@"+sg;touched.e=true;check("e","e-e",V.e);warnMail();gateUpd()})}else lastK=""}
+bind("n","e-n",V.n,gateUpd);bind("e","e-e",V.e,function(){warnMail();gateUpd()});bind("t","e-t",V.t,gateUpd);
+$("town-manual").addEventListener("click",function(){manualTown=norm($("t").value);touched.t=true;check("t","e-t",V.t);gateUpd()});
+$("c1").addEventListener("change",function(){c1t=true;gateUpd()});
+
+var DOCS={
+ aszf:["ÁSZF",function(){return LEGAL.aszf()}],
+ adat:["Adatkezelési tájékoztató",function(){return LEGAL.adat()}],
+ mkt:["E-mailes tájékoztató és ajánlatok",function(){return "<p>Ha bepipálod, az előzetes árakat e-mailben is elküldöm, és alkalmanként tájékoztatót és ajánlatokat küldhetek. Ez nem kötelező, és az árat anélkül is látod. Bármikor leiratkozhatsz: válaszolj a levélre egy „leiratkozom” üzenettel.</p>"}]};
+function mdl(k){$("mt2").textContent=DOCS[k][0];$("mb2").innerHTML=DOCS[k][1]();$("ov").classList.add("show");$("mc").focus()}
+document.querySelectorAll("[data-doc]").forEach(function(b){b.addEventListener("click",function(ev){ev.preventDefault();ev.stopPropagation();mdl(b.getAttribute("data-doc"))})});
+$("mc").addEventListener("click",function(){$("ov").classList.remove("show")});
+$("ov").addEventListener("click",function(ev){if(ev.target===$("ov"))$("ov").classList.remove("show")});
+document.addEventListener("keydown",function(ev){if(ev.key==="Escape")$("ov").classList.remove("show")});
+
+/* ---- árszámítás: az eredeti kalkulátor képlete ---- */
+var PK=[{n:"Legjobb ár",m:.72,d:"Kábelcsatornás kivitelezés, nem kell vésni",k:"kábel­csatorna",v:"réz",s:"alap",f:550000},
+        {n:"Esztétika",m:1.21,d:"Falba vésve, kettős szigetelésű réz",k:"falba vésve",v:"dupla szigetelésű réz",s:"alap",f:700000},
+        {n:"Prémium",m:1.52,d:"Falba süllyesztett, védőcsöves rendszer, prémium szerelvényekkel",k:"védőcsöves",v:"réz",s:"prémium",f:850000}];
+function num(v){v=parseFloat(String(v).replace(",","."));return isFinite(v)&&v>0?v:0}
+function quote(){
+  var a=num($("m2").value),rate=a<55?13000:a<=90?12000:a<=120?11000:10000,base=a*rate;
+  var bf=a<55?0:a<=90?55*13000:a<=120?90*12000:120*11000;if(base<bf)base=bf;
+  var sgv=$("sz").value!==""&&isFinite(parseFloat($("sz").value))&&parseFloat($("sz").value)>=0;
+  var sz=sgv?Math.round(parseFloat($("sz").value)):Math.round(a*.5);
+  var fixed=sz*4500+num($("x-la").value)*20000+num($("x-kl").value)*20000+($("x-su").checked?30000:0)+($("x-fo").checked?25000:0)+($("x-bo").checked?30000:0)+num($("x-el").value)*15000;
+  var ex=[];if($("x-su").checked)ex.push("sütő");if($("x-fo").checked)ex.push("főzőlap");if($("x-bo").checked)ex.push("bojler");
+  if(num($("x-el").value))ex.push("elszívó: "+num($("x-el").value)+" db");if(num($("x-kl").value))ex.push("klíma: "+num($("x-kl").value)+" db");if(num($("x-la").value))ex.push("lámpafelszerelés: "+num($("x-la").value)+" db");
+  return{a:a,sz:sz,ex:ex,p:PK.map(function(p){var raw=Math.round(base*p.m+fixed);return Math.round(Math.max(raw,p.f)/1000)*1000})}
+}
+function townLabel(){return TN[norm($("t").value)]||$("t").value.trim()}
+function qPayload(){var q=S.q||quote();return{a:q.a,sz:q.sz,ex:q.ex,p:q.p,pkg:S.pkg,pkgName:PK[S.pkg].n}}
+function summary(){var q=S.q||quote(),L=[];
+  L.push("Település: "+townLabel()+(manualTown&&norm($("t").value)===manualTown&&!TN[norm($("t").value)]?" (nincs a listában)":""));
+  L.push("Ingatlan: lakás, "+q.a+" m²");L.push("Konnektor és lámpakapcsoló: "+q.sz+" db");if(q.ex.length)L.push("Extrák: "+q.ex.join(", "));
+  L.push("Érdekel: "+PK[S.pkg].n);L.push("Előzetes becslés (kalkulátor): "+PK.map(function(p,i){return p.n+" "+ft(q.p[i])}).join(", "));return L.join("\n")}
+
+$("go2").addEventListener("click",function(){
+  if(!gateOk())return;
+  S.q=quote();render();show("s3");
+  var mk=$("c2").checked;
+  v2({t:"gate",name:$("n").value.trim(),email:$("e").value.trim(),town:townLabel(),townManual:!TN[norm($("t").value)],mkt:mk,q:qPayload()});
+  track("gate_ok",mk?"marketing":"")
+});
+
+/* ---- 3. előzetes ár ---- */
+function render(){
+  var q=S.q;if(!q)return;
+  $("p-eyebrow").textContent="Előzetes ár · "+q.a+" m², "+q.sz+" szerelvény";
+  $("p-range").textContent=ft(q.p[0]).replace(" Ft","")+" – "+ft(q.p[2]);
+  var h="";PK.forEach(function(p,i){h+='<button type="button" class="pc'+(i===S.pkg?' sel':'')+'" role="radio" aria-checked="'+(i===S.pkg)+'" data-i="'+i+'"><span class="rd" aria-hidden="true"></span><span class="t"><span class="n d">'+p.n+'</span><span class="s">'+p.d+'</span></span><span class="p d">'+ft(q.p[i])+'</span></button>'});
+  $("pkgs").innerHTML=h;
+  var rows=[["Kivitelezés","k"],["Vezeték","v"],["Anyag","benne"],["Munkadíj","benne"],["Szerelvény","s"],["Garancia","2 év"],["Ár",null]];
+  var t='<thead><tr><th scope="col" style="width:28%"></th>';PK.forEach(function(p,i){t+='<th scope="col" style="width:24%"'+(i===S.pkg?' class="y"':'')+'>'+p.n+'</th>'});t+='</tr></thead><tbody>';
+  rows.forEach(function(r){t+='<tr><th scope="row">'+r[0]+'</th>';PK.forEach(function(p,i){var v=r[1]===null?String(q.p[i]).replace(/\B(?=(\d{3})+(?!\d))/g," "):(r[1].length===1?p[r[1]]:r[1]);t+='<td'+(i===S.pkg?' class="y"':'')+'>'+v+'</td>'});t+='</tr>'});
+  $("tb").innerHTML=t+'</tbody>';
+  $("pkgs").querySelectorAll(".pc").forEach(function(b){b.addEventListener("click",function(){S.pkg=+b.getAttribute("data-i");render();track("pkg_pick",PK[S.pkg].n)})});
+}
+$("go3").addEventListener("click",function(){
+  $("recap").textContent=$("n").value.trim()+" · "+$("e").value.trim()+" · "+townLabel();
+  show("s4");track("book_open","",true);loadSlots()
+});
+var did={};
+function contactEvt(kind,extra){var o={t:"contact",kind:kind,name:$("n").value.trim(),email:$("e").value.trim(),town:townLabel(),q:qPayload()};for(var k in extra||{})o[k]=extra[k];v2(o);track("contact_"+kind,"",true)}
+function open(which){["cb","ca","em","done"].forEach(function(k){$("p-"+k).classList.toggle("show",k===which)});
+  [["cb","b-cb"],["ca","b-ca"],["em","b-em"]].forEach(function(x){$(x[1]).setAttribute("aria-expanded",String(x[0]===which))});
+  $("p-"+which).scrollIntoView({behavior:"smooth",block:"nearest"})}
+$("b-cb").addEventListener("click",function(){open("cb");if(!did.cbo){did.cbo=1;contactEvt("callback_open")}});
+$("b-ca").addEventListener("click",function(){open("ca");if(!did.cao){did.cao=1;contactEvt("call_open")}});
+$("b-em").addEventListener("click",function(){$("em-to").textContent=$("e").value.trim();open("em");if(!did.em){did.em=1;contactEvt("email")}});
+$("ca-cb").addEventListener("click",function(){open("cb")});
+document.querySelector("#p-ca a.cta").addEventListener("click",function(){if(!did.cat){did.cat=1;contactEvt("call_tap")}});
+bind("cp","e-cp",V.ph);
+$("go-cb").addEventListener("click",function(){
+  if(!V.ph($("cp").value)){touched.cp=true;check("cp","e-cp",V.ph,true);$("cp").focus();return}
+  contactEvt("callback_sent",{phone:$("cp").value.trim(),when:$("ct").value.trim()});open("done")
+});
+
+/* ---- 4. időpont: szabad idők a Google Naptárból (régi script), foglalás, Stripe ---- */
+var BUD=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Budapest",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+var WDL=new Intl.DateTimeFormat("hu-HU",{timeZone:"Europe/Budapest",weekday:"long"});
+function parts(iso){var o={};BUD.formatToParts(new Date(iso)).forEach(function(p){o[p.type]=p.value});return{ymd:o.year+"-"+o.month+"-"+o.day,hm:o.hour+":"+o.minute,y:+o.year,mo:+o.month,d:+o.day}}
+var MN=["január","február","március","április","május","június","július","augusztus","szeptember","október","november","december"];
+function slotLabel(iso){var p=parts(iso),e=parts(new Date(new Date(iso).getTime()+36e5).toISOString());return p.y+". "+MN[p.mo-1]+" "+p.d+". ("+WDL.format(new Date(iso))+") "+p.hm+"–"+e.hm}
+function apiGet(params,ms){var api=CONFIG.bookingApi||CONFIG.trackApi,ctl=window.AbortController?new AbortController():null,to=setTimeout(function(){if(ctl)ctl.abort()},ms||15000);
+  var q=Object.keys(params).map(function(k){return k+"="+encodeURIComponent(params[k])}).join("&");
+  return fetch(api+(api.indexOf("?")<0?"?":"&")+q,ctl?{signal:ctl.signal}:{}).then(function(r){clearTimeout(to);return r.json()},function(e){clearTimeout(to);throw e})}
+var VIEW=null;
+function cal(){
+  var days=S.days;if(!days.length){$("cal").innerHTML="";$("mt").textContent="";return}
+  var first=days[0].split("-"),last=days[days.length-1].split("-");
+  var fm=+first[0]*12+(+first[1]-1),lm=+last[0]*12+(+last[1]-1),vm=VIEW.y*12+VIEW.m;
+  $("mt").textContent=VIEW.y+". "+MN[VIEW.m];$("mp").disabled=vm<=fm;$("mn").disabled=vm>=lm;
+  var h="";["H","K","Sze","Cs","P","Szo","V"].forEach(function(x){h+='<span class="h">'+x+'</span>'});
+  var fd=(new Date(VIEW.y,VIEW.m,1).getDay()+6)%7;for(var i=0;i<fd;i++)h+='<span class="x"></span>';
+  var dim=new Date(VIEW.y,VIEW.m+1,0).getDate();
+  for(var d=1;d<=dim;d++){var key=VIEW.y+"-"+("0"+(VIEW.m+1)).slice(-2)+"-"+("0"+d).slice(-2);
+    if(S.map[key])h+='<button type="button" data-k="'+key+'" aria-pressed="'+(S.date===key)+'" aria-label="'+VIEW.y+". "+MN[VIEW.m]+" "+d+'.">'+d+'</button>';else h+='<span class="x">'+d+'</span>'}
+  $("cal").innerHTML=h;
+  $("cal").querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){S.date=b.getAttribute("data-k");S.pick=null;cal();times();bookUpd();var p=S.date.split("-");$("dl").textContent="("+MN[+p[1]-1]+" "+(+p[2])+".)"})})
+}
+function times(){var arr=S.date?S.map[S.date]||[]:[],h="";
+  if(!S.date)h='<span class="hint" style="grid-column:1/-1">Előbb válassz napot.</span>';
+  arr.forEach(function(iso){h+='<button type="button" aria-pressed="'+(S.pick===iso)+'" data-t="'+iso+'">'+parts(iso).hm+'</button>'});
+  $("tm").innerHTML=h;
+  $("tm").querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){S.pick=b.getAttribute("data-t");track("slot_pick",parts(S.pick).ymd);times();bookUpd()})})}
+function bookUpd(){$("go4").disabled=!(V.ph($("ph").value)&&V.ad($("ad").value)&&S.pick)}
+function setErr(t){$("bk-errt").textContent=t||"";$("bk-err").classList.toggle("show",!!t)}
+var slotsLoaded=false;
+function loadSlots(force){
+  if(slotsLoaded&&!force)return;
+  $("sl-msg").textContent="Szabad időpontok betöltése…";
+  apiGet({action:"slots"},15000).then(function(r){
+    if(!r||!r.ok)throw new Error("api");
+    S.map={};S.days=[];(r.slots||[]).forEach(function(iso){var d=parts(iso).ymd;if(!S.map[d]){S.map[d]=[];S.days.push(d)}S.map[d].push(iso)});
+    if(!S.days.length){$("sl-msg").innerHTML="Jelenleg nincs szabad időpont. Hívj, és egyeztetünk: <a href=\"tel:"+CONFIG.tel+"\">"+CONFIG.phone+"</a>";cal();times();return}
+    slotsLoaded=true;$("sl-msg").textContent="";var f=S.days[0].split("-");VIEW={y:+f[0],m:+f[1]-1};S.date=null;S.pick=null;cal();times();bookUpd()
+  }).catch(function(){
+    $("sl-msg").innerHTML="Az időpontok most nem töltődtek be. Hívj: <a href=\"tel:"+CONFIG.tel+"\">"+CONFIG.phone+"</a>"+(CONFIG.bookingUrl?" vagy <a href=\""+CONFIG.bookingUrl+"\" target=\"_blank\" rel=\"noopener\">foglalj a naptárban</a>":"")+"."})
+}
+$("mp").addEventListener("click",function(){VIEW.m--;if(VIEW.m<0){VIEW.m=11;VIEW.y--}cal()});
+$("mn").addEventListener("click",function(){VIEW.m++;if(VIEW.m>11){VIEW.m=0;VIEW.y++}cal()});
+var ph=$("ph");
+ph.addEventListener("focus",function(){touched.ph=true;check("ph","e-ph",V.ph,true)});
+ph.addEventListener("input",function(){touched.ph=true;check("ph","e-ph",V.ph,true);bookUpd()});
+ph.addEventListener("blur",function(){check("ph","e-ph",V.ph,true);bookUpd()});
+bind("ad","e-ad",V.ad,bookUpd);
+$("go4").addEventListener("click",function(){
+  var bad=!V.ph(ph.value)?"cphone":!V.ad($("ad").value)?"caddr":"";
+  track("form_submit",bad?"hiba:"+bad:"ok");
+  if(bad){if(bad==="cphone"){check("ph","e-ph",V.ph,true);ph.focus()}else{touched.ad=true;check("ad","e-ad",V.ad,true);$("ad").focus()}return}
+  if(!S.pick)return;
+  var btn=$("go4");btn.disabled=true;setErr("");$("sl-msg").textContent="Foglalás folyamatban…";
+  post(CONFIG.trackApi,{name:$("n").value.trim(),phone:ph.value.trim(),email:$("e").value.trim(),address:$("ad").value.trim(),summary:summary(),website:"",page:location.href,sid:SID,src:SRC,camp:CAMP});
+  apiGet({action:"book",s:S.pick,name:$("n").value.trim(),phone:ph.value.trim(),email:$("e").value.trim(),addr:$("ad").value.trim()},25000).then(function(r){
+    if(r&&r.ok){track("book_ok",r.bid||"");
+      if(CONFIG.paymentUrl){var u=CONFIG.paymentUrl+(CONFIG.paymentUrl.indexOf("?")<0?"?":"&")+"client_reference_id="+encodeURIComponent(r.bid)+"&prefilled_email="+encodeURIComponent($("e").value.trim());
+        $("sl-msg").textContent="Az időpont lefoglalva. Átviszlek a fizetéshez…";setTimeout(function(){window.location.href=u},700)}
+      else{$("th-h").textContent="Köszönöm, "+$("n").value.trim().split(/\s+/).pop()+"!";$("th-when").textContent=slotLabel(S.pick);$("th-where").textContent=$("ad").value.trim();$("th-pkg").textContent=PK[S.pkg].n+" · "+ft(S.q.p[S.pkg]);show("s5")}
+    }else if(r&&r.error==="taken"){$("sl-msg").textContent="";setErr("Ezt az időpontot közben valaki lefoglalta. Válassz egy másikat.");slotsLoaded=false;loadSlots(true)}
+    else{btn.disabled=false;$("sl-msg").textContent="";setErr("Nem sikerült a foglalás. Próbáld újra, vagy hívj: "+CONFIG.phone)}
+  }).catch(function(){btn.disabled=false;$("sl-msg").textContent="";setErr("Nem sikerült a foglalás. Próbáld újra, vagy hívj: "+CONFIG.phone)})
+});
+
+/* ---- VSL: a link a v2 script "Oldal" lapjáról (vsl) vagy a CONFIG.vslUrl-ből jön; üresen nem látszik ---- */
+function showVsl(u){
+  if(!u)return;var m=u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([\w-]{6,})/);if(!m)return;
+  var vert=/\/shorts\//.test(u),box=$("vbox");box.style.aspectRatio=vert?"9/16":"16/9";if(vert){box.style.width="min(280px,72%)"}
+  box.innerHTML='<button type="button" class="pl2" aria-label="Videó lejátszása"><span class="tri"><i></i></span><span>Nézd meg a videót</span></button>';
+  box.firstChild.addEventListener("click",function(){track("vsl_play","",true);var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+m[1]+"?rel=0&playsinline=1&autoplay=1";f.title="Alu-csere program: videó";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.style.cssText="position:absolute;inset:0;width:100%;height:100%;border:0";box.innerHTML="";box.appendChild(f)});
+  $("vslWrap").hidden=false;
+}
+showVsl(CONFIG.vslUrl);
+if(CONFIG.v2Api){try{var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){ctl&&ctl.abort()},4000);
+  fetch(CONFIG.v2Api+"?action=config",ctl?{signal:ctl.signal}:{}).then(function(r){clearTimeout(tm);return r.json()}).then(function(c){if(c&&c.ok&&c.vsl)showVsl(c.vsl)}).catch(function(){});
+  fetch(CONFIG.v2Api+"?action=towns").then(function(r){return r.json()}).then(function(c){if(c&&c.ok&&c.towns&&c.towns.length){addTowns(c.towns);fillDL()}}).catch(function(){})}catch(e){}}
+
+/* ---- jogi szövegek: az eredeti ÁSZF és adatkezelési tájékoztató változatlan, alul új pontokkal ---- */
+var SELLER="Somogyi Levente Dávid E.V. · 3529 Miskolc, Középszer utca 16. · Adószám: 90496066-1-25 · Nyilv.szám: 59699389",MAIL="villanyszereles@solyomepito.hu",REG="59699389",WAR="2 év";
+var LEGAL={
+ aszf:function(){return '<h2>Általános szerződési feltételek (ÁSZF)</h2>'+
+ '<h3>1. A szolgáltató adatai</h3><p>'+SELLER+'. Nyilvántartási szám: '+REG+'. E-mail: '+MAIL+'. Telefon: '+CONFIG.phone+'.</p>'+
+ '<h3>2. A szolgáltatás</h3><p>Alumínium épületvezetékek cseréje rézvezetékre lakásokban és házakban (Alu-csere program), Miskolcon és környékén. A weboldalon lévő kalkulátor tájékoztató jellegű előzetes árbecslést ad. Ez nem ajánlat, és a szolgáltatót nem köti.</p>'+
+ '<h3>3. Ajánlat és garantált ár</h3><p>Kötelező erejű ár a helyszíni felmérés után kiadott írásos árajánlat (garantált ár). Az árajánlat tartalmazza a munka tartalmát, a kivitelezési csomagot, az árat, a kezdés és a befejezés napját. Az árajánlat érvényességi ideje az ajánlaton szerepel. Az árak forintban értendők. A szolgáltató alanyi adómentes egyéni vállalkozó, ezért az árak ÁFA-t nem tartalmaznak.</p>'+
+ '<h3>4. Foglalási díj</h3><p>A helyszíni felmérésért 1 000 Ft foglalási díj jár Miskolcon és kb. 60 km-es körzetben, ennél távolabb egyedi megállapodás szerint. A foglalási díj az időpontfoglaláskor online, bankkártyával fizethető. Ha a megrendelő az ajánlat kézhezvételétől számított 7 napon belül megrendeli a munkát, a foglalási díjat a munkadíjból levonom. Az időpont e-mailben mondható le. A foglalási díj visszatérítésre kerül, ha a lemondás legalább 48 órával az időpont előtt történik.</p>'+
+ '<h3>5. Megrendelés és fizetés</h3><p>A szerződés az írásos árajánlat elfogadásával jön létre. A munka megkezdése előtt a vállalkozói díj 50%-át előlegként kell megfizetni, ez foglalja le az időpontot és az árat. A fennmaradó összeg az átadás-átvételkor esedékes.</p>'+
+ '<h3>6. Teljesítés és átadás</h3><p>A munka a megállapodott időpontokban történik. Az átadáskor átadás-átvételi jegyzőkönyvet és fotódokumentációt adok. Az árajánlat nem tartalmazza: lámpatestek, a mérő és az elosztó közötti fővezeték, kőműves szintű faljavítás és simítás, festés, hacsak az ajánlat másként nem mondja. A horonyvisszajavítás csak a rögzítést tartalmazza.</p>'+
+ '<h3>7. Garancia és szavatosság</h3><p>A munkámra '+WAR+' írásos garanciát vállalok. A fogyasztót a jogszabályok szerint megillető szavatossági jogok ettől függetlenül érvényesek. Építőipari felelősségbiztosítással rendelkezem.</p>'+
+ '<h3>8. Elállás a megrendeléstől</h3><p>A megrendelő az írásos árajánlat elfogadása után a munka kezdési időpontja előtt elállhat a szerződéstől. Az elállást e-mailben, legkésőbb a kezdési időpont előtt 48 órával kell jelezni. Ha az elállás a kezdési időpontot megelőző 7 napnál korábban történik, a befizetett 50%-os előleget teljes egészében visszatérítem. Ha az elállás a kezdési időpont előtt 7 napon belül, de legalább 48 órával a kezdés előtt történik, a vállalkozói díj 25%-át térítem vissza. A foglalási díj (a felmérés díja) elállás esetén nem jár vissza. A fogyasztót a jogszabályok szerint megillető kötelező jogok ettől függetlenül érvényesek.</p>'+
+ '<h3>9. Panaszkezelés, vitarendezés</h3><p>Panaszt a fenti e-mail-címen vagy telefonszámon lehet tenni, a panaszra lehetőleg 30 napon belül érdemben válaszolok. Fogyasztói jogvita esetén a lakóhely szerinti vagy a szolgáltató székhelye szerinti megyei békéltető testülethez lehet fordulni. A szolgáltató székhelye szerint illetékes: Borsod-Abaúj-Zemplén Vármegyei Békéltető Testület. A testület elérhetőségei online elérhetők, a testület által frissített és közzétett adatok szerint kereshetők.</p>'+
+ '<h3>10. Idei árak</h3><p>Az az ügyfél, aki a felmérés időpontját december 19-ig lefoglalja, és a munkát december 23-ig megrendeli, az írásos ajánlatban rögzített idei árat kapja akkor is, ha a kivitelezés jövő év elején történik. A határidők után az ajánlat árai változhatnak.</p>'+
+ '<h3>11. Egyéb</h3><p>A szerződésre a magyar jog az irányadó. Az ÁSZF módosítása nem érinti a már elfogadott árajánlatokat.</p>'+
+ '<h3>12. Fix ár, árrögzítő előleg és fizetési ütem (2026. december 14-től)</h3><p>A felmérés díja 1 000 Ft, jelképes összeg. Ezt a végösszegből nem vonom le, ezért a 4. pont 7 napos levonási szabálya erre nem vonatkozik. A felmérés után írásos, fix árajánlatot adok, ez 30 napig érvényes. Ezen belül az ajánlat árát a vállalkozói díj 10%-ának befizetésével (árrögzítő előleg) a befizetéstől számított 90 napra rögzítheted. A munka ezen az áron indul, és ha az igényeid közben nem változnak, ezen az áron is fejeződik be. A munka kezdési időpontját 90 napon belül kitűzöm. A fennmaradó díj: 40% a kezdési időpont kitűzésekor, a kezdés előtt, 50% átadáskor. Falba vésett rendszernél vagy új építésnél az utolsó 50% két részletben fizetendő (25% + 25%). Az 5. pont 50%-os előlegre és a 10. pont idei árakra vonatkozó rendelkezései helyett ez a pont az irányadó, ha eltérés van.</p>'},
+ adat:function(){return '<h2>Adatkezelési tájékoztató</h2>'+
+ '<h3>1. Az adatkezelő</h3><p>'+SELLER+'. E-mail: '+MAIL+'. Telefon: '+CONFIG.phone+'.</p>'+
+ '<h3>2. Milyen adatot kezelek, és miért</h3><ul><li>Név, telefonszám és e-mail-cím: a megkereséshez.</li><li>Az ingatlan címe: a helyszíni felméréshez és a foglalási időpont egyeztetéséhez.</li><li>Az ingatlan adatai (település, alapterület, darabszámok, extrák, kiválasztott csomag): az előzetes és a végleges árajánlat elkészítéséhez.</li></ul>'+
+ '<p>Az adatokat kizárólag az ajánlatadás, a kapcsolatfelvétel és a szerződéskötés előkészítése céljából használom. Marketing célú megkeresést csak külön hozzájárulással küldök.</p>'+
+ '<h3>3. Jogalap</h3><p>Az érintett önkéntes hozzájárulása (GDPR 6. cikk (1) bekezdés a) pont), amelyet az adatok megadásával és a jelölőnégyzet bejelölésével adsz meg. A hozzájárulást bármikor visszavonhatod, ez nem érinti a visszavonás előtti adatkezelés jogszerűségét.</p>'+
+ '<h3>4. Megőrzési idő</h3><p>Ha nem jön létre szerződés, az adatokat az ajánlatkéréstől számított 12 hónapig őrzöm, utána törlöm. Szerződéskötés esetén a számviteli és adójogi szabályok szerinti ideig (8 évig) őrzöm a számlázáshoz szükséges adatokat.</p>'+
+ '<h3>5. Kinek adom át</h3><p>Az adatokat harmadik félnek nem adom át, kivéve az üzemeltetéshez szükséges szolgáltatókat (e-mail- és üzenetküldő szolgáltatás, tárhely, könyvelő).</p>'+
+ '<h3>6. A jogaid</h3><p>Kérhetsz tájékoztatást a kezelt adataidról, kérheted azok helyesbítését, törlését, kezelésük korlátozását, tiltakozhatsz az adatkezelés ellen, és kérheted az adataid hordozhatóságát. Kérésedet a fenti e-mail-címen jelezheted.</p>'+
+ '<h3>7. Panasz és jogorvoslat</h3><p>Panasszal a Nemzeti Adatvédelmi és Információszabadság Hatósághoz (NAIH, 1055 Budapest, Falk Miksa utca 9-11., ugyfelszolgalat@naih.hu, naih.hu) fordulhatsz, vagy bírósághoz is fordulhatsz.</p>'+
+ '<h3>8. E-mailek (2026. december 14-től)</h3><p>Az e-mail-címedet az előzetes ár elküldéséhez, az időpont visszaigazolásához és emlékeztetőkhöz, valamint az ajánlatadáshoz használom. Tájékoztató és ajánlat jellegű levelet csak akkor küldök, ha az erre vonatkozó, nem kötelező jelölőnégyzetet bejelölted. Erről bármikor leiratkozhatsz.</p>'}
+};
+})();
+
+</script>
+</body>
+</html>
