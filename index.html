@@ -330,7 +330,11 @@ function srcName(){var s=(QS.get("s")||QS.get("utm_source")||"").toLowerCase().r
 var SRC=srcName(),CAMP=(QS.get("c")||QS.get("utm_campaign")||"").replace(/[^\w\-]/g,"").slice(0,40);
 function post(url,obj){if(!url)return;try{fetch(url,{method:"POST",mode:"no-cors",keepalive:true,body:JSON.stringify(obj)})}catch(e){}}
 function track(ev,detail,once){if(once){if(TRK[ev])return;TRK[ev]=1}post(CONFIG.trackApi,{t:"event",sid:SID,ev:ev,src:SRC,camp:CAMP,detail:String(detail||"").slice(0,80),website:""})}
-function v2(o){o.sid=SID;o.src=SRC;o.camp=CAMP;o.page=location.href;o.website="";post(CONFIG.v2Api,o)}
+function v2(o){o.sid=SID;o.src=SRC;o.camp=CAMP;o.page=location.href;o.website="";
+  if(!CONFIG.v2Api){ /* tartalék: az új script nélkül a kapu-lead a régi CRM-be megy */
+    if(o.t==="gate")post(CONFIG.trackApi,{name:o.name,phone:"",email:o.email,address:o.town,summary:"Árkapu (új oldal): megnézte az előzetes árat. Település: "+o.town+(o.townManual?" (nincs a listában)":"")+(o.mkt?" | e-mailes ajánlatot kér":""),website:"",page:o.page,sid:o.sid,src:o.src,camp:o.camp});
+    return}
+  post(CONFIG.v2Api,o)}
 track("page_view","",true);
 document.addEventListener("click",function(ev){var a=ev.target&&ev.target.closest?ev.target.closest("a,button"):null;if(a&&a.href&&/^(tel|mailto):|wa\.me/.test(a.href))track("contact_click",a.href.split(":")[0].slice(0,10))},true);
 window.addEventListener("scroll",function(){var h=document.documentElement,p=(window.scrollY+window.innerHeight)/h.scrollHeight;if(p>.5)track("scroll_50","",true);if(p>.9)track("scroll_90","",true)},{passive:true});
