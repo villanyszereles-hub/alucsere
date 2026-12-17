@@ -577,6 +577,55 @@ var LEGAL={
  '<h3>7. Panasz és jogorvoslat</h3><p>Panasszal a Nemzeti Adatvédelmi és Információszabadság Hatósághoz (NAIH, 1055 Budapest, Falk Miksa utca 9-11., ugyfelszolgalat@naih.hu, naih.hu) fordulhatsz, vagy bírósághoz is fordulhatsz.</p>'+
  '<h3>8. E-mailek (2026. december 14-től)</h3><p>Az e-mail-címedet az előzetes ár elküldéséhez, az időpont visszaigazolásához és emlékeztetőkhöz, valamint az ajánlatadáshoz használom. Tájékoztató és ajánlat jellegű levelet csak akkor küldök, ha az erre vonatkozó, nem kötelező jelölőnégyzetet bejelölted. Erről bármikor leiratkozhatsz.</p>'}
 };
+/* ---- mérés: hol akadnak el a látogatók (kevés, összesítő esemény, személyes adat nélkül) ---- */
+(function(){
+var T0=Date.now(),N=0,MAXN=30,cur="s1",tin=Date.now(),sent={},sigs={},F={},fc=null,lf="",fT=0,docs=0,taps=0,lastTap=0,pk=0,faq=0;
+var ORD={s1:1,s2:2,s3:3,s4:4,s5:5},SEC={s1:["m2","sz","x-kl","x-la","x-el"],s2:["n","e","t"],s4:["ph","ad"]},ALL=[].concat(SEC.s1,SEC.s2,SEC.s4);
+function sec(){return Math.round((Date.now()-T0)/1000)}
+function ev(n,d,key){if(N>=MAXN)return;if(key){if(sent[n+key])return;sent[n+key]=1}N++;track(n,d)}
+var ua=navigator.userAgent||"",app=/musical_ly|Bytedance|TikTok/i.test(ua)?"tt":/FBAN|FBAV|FB_IAB/i.test(ua)?"fb":/Instagram/i.test(ua)?"ig":/Messenger/i.test(ua)?"ms":/; wv\)/.test(ua)?"wv":"br",
+ os=/Android/i.test(ua)?"and":/iPhone|iPad|iPod/i.test(ua)?"ios":/Windows|Macintosh|Linux/.test(ua)?"pc":"x";
+ev("ctx",app+"|"+os+"|w"+innerWidth+"|"+(navigator.language||"").slice(0,5)+"|dl"+(window.HTMLDataListElement?1:0),"1");
+function st(id){var i=$(id);if(!i||!F[id])return"-";if(!i.value)return"0";if(i.classList.contains("bad"))return"x";if(i.classList.contains("ok"))return"v";return"o"}
+function fs(id){var s=st(id);return s==="-"?"":id.replace("x-","")+":"+s+Math.round(F[id].s)}
+function sum(scr,ok){var t=Math.round((Date.now()-tin)/1000),p=[],x=0,d;
+ (SEC[scr]||[]).forEach(function(id){var a=fs(id);if(a)p.push(a)});
+ if(scr==="s1"){var e=[["x-su","su"],["x-fo","fo"],["x-bo","bo"]].filter(function(a){return $(a[0]).checked}).map(function(a){return a[1]});if(e.length)p.push("ex:"+e.join("+"));x=p.length}
+ else if(scr==="s2"){x=p.length;p.push("a"+($("c1").checked?1:0),"m"+($("c2").checked?1:0));if(docs)p.push("doc"+docs)}
+ else if(scr==="s4"){x=p.length;p.push("sl"+(S.pick?1:0))}
+ else if(scr==="s3"){p.push("pk"+pk,"faq"+faq);x=1}
+ else return;
+ if(!x)return;
+ d=p.join(",")+"|"+t+"s"+(lf&&scr!=="s3"&&SEC[scr]&&SEC[scr].indexOf(lf)>=0?"|last:"+lf.replace("x-",""):"")+(ok?"|ok":"");
+ if(sigs[scr]===d)return;sigs[scr]=d;ev({s1:"calc_sum",s2:"gate_sum",s3:"price_sum",s4:"book_sum"}[scr],d)}
+var _show=show;show=function(id){if(id!==cur){sum(cur,ORD[id]>ORD[cur]);cur=id;tin=Date.now();if(id==="s2")ev("gate_open",sec()+"s","1")}_show(id)};
+function leave(){fo();sum(cur,false)}
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")leave()});
+window.addEventListener("pagehide",leave);
+function fo(){if(fc&&F[fc]){F[fc].s+=(Date.now()-fT)/1000}fc=null}
+document.addEventListener("focusin",function(e){var id=e.target&&e.target.id;if(ALL.indexOf(id)<0)return;fo();fc=id;lf=id;fT=Date.now();if(!F[id])F[id]={s:0};if(cur==="s1")ev("calc_start",sec()+"s","1")});
+document.addEventListener("focusout",function(e){if(e.target&&e.target.id===fc)fo()});
+document.addEventListener("change",function(e){if(cur==="s1"&&e.target&&/^x-/.test(e.target.id||""))ev("calc_start",sec()+"s","1")});
+var _check=check;check=function(id,eid,fn,force){var r=_check(id,eid,fn,force);try{var i=$(id);if(i&&i.classList.contains("bad")){var k=id.replace("x-",""),x=(id==="m2"||id==="sz")?":"+String(i.value).slice(0,6):id==="t"?":"+norm(i.value).slice(0,20):"";ev(cur==="s1"?"calc_err":cur==="s4"?"book_err":"gate_err",k+x,k)}}catch(e){}return r};
+var _warn=warnMail;warnMail=function(){_warn();try{if(sg){ev("gate_warn",(($("e").value.split("@")[1]||"").toLowerCase()+">"+sg).slice(0,40),"w")}}catch(e){}};
+var _mdl=mdl;mdl=function(k){docs++;if(docs<=4)ev("doc_open",k);_mdl(k)};
+var _api=apiGet;apiGet=function(p,ms){return _api(p,ms).catch(function(e){ev("api_err",((p&&p.action)||"?")+":"+String((e&&e.message)||e).slice(0,30),"a"+((p&&p.action)||""));throw e})};
+document.addEventListener("click",function(e){var t=e.target;if(!t||!t.closest)return;
+ if(t.closest("#fixm"))ev("gate_fix","1","1");
+ if(t.closest("#town-manual"))ev("town_manual",norm($("t").value).slice(0,25),"1");
+ if(t.closest("#pkgs .pc"))pk++;
+ if(t.closest("#mp,#mn"))ev("cal_nav","1","1")},true);
+document.addEventListener("toggle",function(e){var d=e.target;if(!d||d.tagName!=="DETAILS"||!d.open)return;
+ if(d.id==="ex"){ev("ex_open","1","1");return}
+ var s3=$("s3");if(s3&&s3.contains(d)){var i=[].indexOf.call(s3.querySelectorAll("details"),d)+1;faq++;ev("faq_open","q"+i,"q"+i)}},true);
+function tap(e){var b=cur==="s2"?$("go2"):cur==="s4"?$("go4"):null;if(!b||!b.disabled)return;var r=b.getBoundingClientRect(),p=e.touches&&e.touches[0]?e.touches[0]:e;
+ if(p.clientX<r.left||p.clientX>r.right||p.clientY<r.top||p.clientY>r.bottom)return;if(Date.now()-lastTap<2500||taps>=3)return;lastTap=Date.now();taps++;
+ var m=cur==="s2"?[!V.n($("n").value)&&"n",!V.e($("e").value)&&"e",!V.t($("t").value)&&"t",!$("c1").checked&&"a"]:[!V.ph($("ph").value)&&"ph",!V.ad($("ad").value)&&"ad",!S.pick&&"sl"];
+ ev("gate_tap",(cur==="s2"?"g:":"b:")+m.filter(Boolean).join("+"))}
+document.addEventListener("pointerdown",tap,true);document.addEventListener("touchstart",tap,{capture:true,passive:true});
+window.addEventListener("error",function(e){ev("js_err",String((e&&e.message)||"?").slice(0,50)+"@"+((e&&e.lineno)||0),"j"+((e&&e.lineno)||0))});
+window.addEventListener("unhandledrejection",function(e){ev("js_rej",String((e&&e.reason&&e.reason.message)||e.reason||"?").slice(0,60),"r")});
+})();
 })();
 
 </script>
