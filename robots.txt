@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://alucsere.solyomepito.hu/sitemap.xml
