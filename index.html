@@ -73,6 +73,7 @@ h1,h2,h3,p{margin:0}
 .em.show{display:flex}
 .em b{flex:none;width:18px;height:18px;border-radius:50%;background:var(--errb);color:var(--bg);font-size:13px;line-height:18px;text-align:center}
 .hint{font-size:13px;color:var(--mute);line-height:1.35}
+#gh.show{display:block!important}
 .row2 .f>label{white-space:nowrap}
 .row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 /* checkboxes */
@@ -225,6 +226,7 @@ table.tb{width:100%;border-collapse:separate;border-spacing:0;border:1.5px solid
     <label class="ck" id="l-c1"><input type="checkbox" id="c1"><span class="bx"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Elfogadom az <button type="button" class="lk" data-doc="aszf">ÁSZF</button>-et és az <button type="button" class="lk" data-doc="adat">adatkezelési tájékoztatót</button>. <span style="color:var(--mute)">(kötelező)</span></span></label>
     <label class="ck"><input type="checkbox" id="c2"><span class="bx"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Pipáld be, ha szeretnéd az előzetes árakat e-mailben is megkapni, és hozzájárulsz, hogy alkalmanként <button type="button" class="lk" data-doc="mkt">tájékoztatót és ajánlatokat</button> küldjek. <span style="color:var(--mute)">(nem kötelező)</span></span></label>
     <button class="cta pu" id="go2" type="button" disabled>Megnézem az előzetes árat</button>
+    <p class="hint" id="gh" role="status" aria-live="polite" style="text-align:center;display:none"></p>
     <p style="font-weight:600;text-align:center">Telefonon nem keresünk, csak ha te kéred!</p>
   </section>
 
@@ -390,7 +392,8 @@ var V={
 };
 var touched={};
 function check(id,errId,fn,force){var i=$(id),ok=fn(i.value);var sh=(force||touched[id])&&!ok&&(i.value.length>0||force);$(errId).classList.toggle("show",!!sh);i.classList.toggle("bad",!!sh);i.classList.toggle("ok",ok&&i.value.length>0);return ok}
-function bind(id,errId,fn,after){var i=$(id);i.addEventListener("input",function(){touched[id]=true;check(id,errId,fn);after&&after()});i.addEventListener("blur",function(){touched[id]=true;check(id,errId,fn,i.value.length>0);after&&after()})}
+function soft(id,errId,fn){var i=$(id);if(fn(i.value)){check(id,errId,fn)}else if(!i.classList.contains("bad")){$(errId).classList.remove("show");i.classList.remove("ok")}}
+function bind(id,errId,fn,after){var i=$(id);i.addEventListener("input",function(){soft(id,errId,fn);after&&after()});i.addEventListener("blur",function(){touched[id]=true;check(id,errId,fn,i.value.length>0);after&&after()})}
 
 /* ---- 1. kalkulátor ---- */
 bind("m2","e-m2",V.m2);bind("sz","e-sz",V.sz);
@@ -403,7 +406,9 @@ $("go1").addEventListener("click",function(){
 /* ---- 2. kapu ---- */
 function gateOk(){return V.n($("n").value)&&V.e($("e").value)&&V.t($("t").value)&&$("c1").checked}
 var c1t=false;function c1e(){var bad=!$("c1").checked&&c1t;$("e-c1").classList.toggle("show",bad);$("l-c1").classList.toggle("bad",bad)}
-function gateUpd(){$("go2").disabled=!gateOk();if(!c1t&&($("n").value||$("e").value||$("t").value))c1t=true;c1e()}
+function gateUpd(){$("go2").disabled=!gateOk();if(!c1t&&($("n").value||$("e").value||$("t").value))c1t=true;c1e();gHint()}
+function gHint(){var h=$("gh");if(!h)return;var m=[];if(!V.n($("n").value))m.push("teljes neved");if(!V.e($("e").value))m.push("e-mail címed");if(!V.t($("t").value))m.push("település");if(!$("c1").checked)m.push("a hozzájárulás bepipálása");var show=$("go2").disabled&&c1t&&m.length>0;h.textContent=show?"A folytatáshoz még kell: "+m.join(", ")+".":"";h.classList.toggle("show",show)}
+document.addEventListener("pointerdown",function(e){var b=$("go2");if(!b||!b.disabled||$("s2").hidden)return;var r=b.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)return;c1t=true;touched.n=touched.e=touched.t=true;check("n","e-n",V.n,true);check("e","e-e",V.e,true);check("t","e-t",V.t,true);gateUpd()},true)
 function lev(a,b){var m=[],i,j;for(i=0;i<=a.length;i++)m[i]=[i];for(j=0;j<=b.length;j++)m[0][j]=j;for(i=1;i<=a.length;i++)for(j=1;j<=b.length;j++)m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return m[a.length][b.length]}
 var DOM=["gmail.com","freemail.hu","citromail.hu","outlook.com","outlook.hu","hotmail.com","yahoo.com","icloud.com","t-online.hu","vipmail.hu","indamail.hu"];
 function sugg(v){var m=v.trim().toLowerCase().match(/^[^\s@]+@([^\s@]+)$/);if(!m)return"";var d=m[1];if(DOM.indexOf(d)>=0)return"";
@@ -536,9 +541,8 @@ function loadSlots(force){
 $("mp").addEventListener("click",function(){VIEW.m--;if(VIEW.m<0){VIEW.m=11;VIEW.y--}cal()});
 $("mn").addEventListener("click",function(){VIEW.m++;if(VIEW.m>11){VIEW.m=0;VIEW.y++}cal()});
 var ph=$("ph");
-ph.addEventListener("focus",function(){touched.ph=true;check("ph","e-ph",V.ph,true)});
-ph.addEventListener("input",function(){touched.ph=true;check("ph","e-ph",V.ph,true);bookUpd()});
-ph.addEventListener("blur",function(){check("ph","e-ph",V.ph,true);bookUpd()});
+ph.addEventListener("input",function(){soft("ph","e-ph",V.ph);bookUpd()});
+ph.addEventListener("blur",function(){touched.ph=true;check("ph","e-ph",V.ph,ph.value.length>0);bookUpd()});
 bind("ad","e-ad",V.ad,bookUpd);
 $("go4").addEventListener("click",function(){
   var bad=!V.ph(ph.value)?"cphone":!V.ad($("ad").value)?"caddr":"";
